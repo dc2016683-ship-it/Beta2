@@ -4,863 +4,268 @@
 <meta charset="utf-8">
 <title>Candidatos para jugar el juego en beta</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta property="og:type" content="website">
 <meta property="og:title" content="Candidatos para jugar el juego en beta">
-<meta property="og:description" content="Al llegar a 1000 el juego de Roblox será publicado para todas las edades. ¡Entra al grupo y juega antes de tiempo!">
+<meta property="og:description" content="Al llegar a 1000 el juego de Roblox será publicado para todas las edades.">
 <meta property="og:image" content="https://i.postimg.cc/BLcz96Rq/6D659132-B5DD-4EFA-AF4A-1E70FFED853C.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://i.postimg.cc/BLcz96Rq/6D659132-B5DD-4EFA-AF4A-1E70FFED853C.jpg">
 
 <style>
   :root {
-    --bg: #05080f;
-    --bg2: #0a1220;
-    --panel: rgba(8, 16, 32, 0.82);
-    --ink: #e8f4ff;
-    --muted: #7a9bb8;
-    --neon: #00ff9d;
-    --neon2: #00e5ff;
-    --pink: #ff4d9e;
-    --border: rgba(0, 255, 157, 0.22);
-    --border-strong: rgba(0, 255, 157, 0.55);
+    --bg: #05080f; --panel: rgba(8,16,32,0.85); --ink: #e8f4ff; --muted: #7a9bb8;
+    --neon: #00ff9d; --neon2: #00e5ff; --pink: #ff4d9e; --border: rgba(0,255,157,0.22);
   }
-
   * { box-sizing: border-box; }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-    background: var(--bg);
-  }
-
+  html, body { margin: 0; padding: 0; min-height: 100vh; background: var(--bg); }
   body {
-    color: var(--ink);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    display: flex;
-    justify-content: center;
-    padding: 52px 16px 40px;
-    position: relative;
-    background:
-      radial-gradient(ellipse at 50% -15%, rgba(0, 255, 157, 0.09) 0%, transparent 50%),
-      radial-gradient(ellipse at 90% 60%, rgba(0, 229, 255, 0.06) 0%, transparent 45%),
-      radial-gradient(ellipse at 10% 80%, rgba(255, 77, 158, 0.04) 0%, transparent 40%),
-      var(--bg);
-    background-attachment: fixed;
-    line-height: 1.5;
+    color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif;
+    display: flex; justify-content: center; padding: 48px 14px 36px;
+    background: radial-gradient(ellipse at 50% -15%, rgba(0,255,157,0.09) 0%, transparent 50%), var(--bg);
   }
+  #matrix { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.4; }
+  main { width: 100%; max-width: 540px; position: relative; z-index: 4; }
 
-  #matrix {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.55;
-  }
-
-  .scanlines {
-    position: fixed;
-    inset: 0;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 2px,
-      rgba(0, 0, 0, 0.1) 2px,
-      rgba(0, 0, 0, 0.1) 3px
-    );
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.35;
-  }
-
-  .grid-floor {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    height: 36vh;
-    perspective: 480px;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-    mask-image: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
-  }
-  .grid-floor-inner {
-    position: absolute;
-    left: -45%; right: -45%;
-    top: 0; height: 210%;
-    background-image:
-      linear-gradient(to right, rgba(0, 255, 157, 0.22) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 229, 255, 0.18) 1px, transparent 1px);
-    background-size: 44px 44px;
-    transform: rotateX(66deg);
-    transform-origin: top center;
-    animation: gridScroll 3s linear infinite;
-  }
-  @keyframes gridScroll {
-    from { background-position: 0 0; }
-    to { background-position: 0 44px; }
-  }
-
-  main {
-    width: 100%;
-    max-width: 540px;
-    position: relative;
-    z-index: 4;
-  }
-
-  @keyframes floatX {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(12px); }
-  }
-  @keyframes floatY {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  @keyframes floatXY {
-    0%   { transform: translate(0, 0) rotate(0deg); }
-    25%  { transform: translate(10px, -8px) rotate(0.5deg); }
-    50%  { transform: translate(-8px, -14px) rotate(-0.4deg); }
-    75%  { transform: translate(-12px, -5px) rotate(0.45deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-  @keyframes floatXY2 {
-    0%   { transform: translate(0, 0) rotate(0deg); }
-    25%  { transform: translate(-12px, -6px) rotate(-0.5deg); }
-    50%  { transform: translate(9px, -14px) rotate(0.5deg); }
-    75%  { transform: translate(10px, -3px) rotate(-0.35deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-  @keyframes floatXY3 {
-    0%   { transform: translate(0, 0); }
-    33%  { transform: translate(9px, -9px); }
-    66%  { transform: translate(-10px, -4px); }
-    100% { transform: translate(0, 0); }
-  }
-  @keyframes floatTitle {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-8px) scale(1.015); }
-  }
-  @keyframes floatBadge {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(7px, -5px); }
-  }
-  @keyframes glowPulse {
-    0%, 100% { box-shadow: 0 0 18px rgba(0, 255, 157, 0.2); }
-    50% { box-shadow: 0 0 32px rgba(0, 255, 157, 0.45); }
-  }
-
-  .top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-    animation: floatBadge 4.5s ease-in-out infinite;
-  }
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .top-actions { display: flex; gap: 8px; }
   .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 13px;
-    border-radius: 4px;
-    font-family: "Consolas", "Courier New", monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--neon);
-    background: rgba(0, 255, 157, 0.08);
-    border: 1px solid rgba(0, 255, 157, 0.35);
-    box-shadow: 0 0 12px rgba(0, 255, 157, 0.15);
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 4px;
+    font-family: Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    color: var(--neon); background: rgba(0,255,157,.08); border: 1px solid rgba(0,255,157,.35);
   }
-  .badge-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--neon);
-    box-shadow: 0 0 8px var(--neon), 0 0 16px var(--neon);
-    animation: pulseDot 1.3s ease-in-out infinite;
-  }
-  @keyframes pulseDot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.85); }
-  }
+  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 8px var(--neon); animation: pulse 1.3s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
 
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 13px 24px;
-    border-radius: 6px;
-    font: inherit;
-    font-weight: 700;
-    font-size: 15px;
-    text-decoration: none;
-    border: 0;
-    cursor: pointer;
-    transition: filter 0.15s ease, box-shadow 0.15s ease;
-    -webkit-tap-highlight-color: transparent;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 12px 20px; border-radius: 6px; font: inherit; font-weight: 700; font-size: 14px;
+    text-decoration: none; border: 0; cursor: pointer;
   }
-  .btn:active { transform: scale(0.97); }
-  .btn:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+  .btn.primary { background: linear-gradient(135deg,#00ff9d,#00c8a0); color: #02150f; }
+  .btn.pink { background: linear-gradient(135deg,#ff4d9e,#e11d74); color: #fff; }
+  .btn.ghost { background: rgba(0,255,157,.06); color: var(--neon); border: 1px solid rgba(0,255,157,.3); }
+  .btn.sm { padding: 8px 12px; font-size: 13px; }
 
-  .btn.primary {
-    background: linear-gradient(135deg, #00ff9d, #00c8a0);
-    color: #02150f;
-    box-shadow: 0 0 20px rgba(0, 255, 157, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
-  }
-  .btn.primary:hover {
-    box-shadow: 0 0 28px rgba(0, 255, 157, 0.55), inset 0 1px 0 rgba(255,255,255,0.35);
-    filter: brightness(1.08);
-  }
+  .hud-frame { padding: 4px; margin-bottom: 18px; border-radius: 10px; border: 1px solid rgba(0,255,157,.25); background: rgba(0,20,30,.55); }
+  .banner-link { display: block; height: 140px; border-radius: 6px; overflow: hidden; }
+  .banner { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .btn.pink {
-    background: linear-gradient(135deg, #ff4d9e, #e11d74);
-    color: #fff;
-    box-shadow: 0 0 20px rgba(255, 77, 158, 0.35);
-  }
-  .btn.pink:hover {
-    box-shadow: 0 0 30px rgba(255, 77, 158, 0.55);
-    filter: brightness(1.08);
-  }
+  h1 { font-size: clamp(22px,6.5vw,34px); font-weight: 800; text-align: center; margin: 0 0 6px; }
+  .subtitle { text-align: center; color: var(--neon); font-family: Consolas, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 18px; opacity: .85; }
+  .divider { height: 2px; margin: 0 0 20px; background: linear-gradient(to right, transparent, var(--neon), var(--neon2), var(--neon), transparent); opacity: .7; }
 
-  .btn.ghost {
-    background: rgba(0, 255, 157, 0.06);
-    color: var(--neon);
-    border: 1px solid rgba(0, 255, 157, 0.3);
-  }
-  .btn.ghost:hover {
-    background: rgba(0, 255, 157, 0.12);
-    border-color: var(--neon);
-    box-shadow: 0 0 14px rgba(0, 255, 157, 0.2);
-  }
+  .photo-wrap { margin: 0 0 18px; }
+  .photo { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .photo img { width: 100%; display: block; }
 
-  .btn.sm {
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-
-  .hud-frame {
-    position: relative;
-    padding: 5px;
-    margin-bottom: 22px;
-    border-radius: 10px;
-    background: rgba(0, 20, 30, 0.6);
-    border: 1px solid rgba(0, 255, 157, 0.25);
-    animation: floatXY 5.5s ease-in-out infinite, glowPulse 3.5s ease-in-out infinite;
-  }
-  .hud-corner {
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    pointer-events: none;
-  }
-  .hud-corner.tl { top: -1px; left: -1px; border-top: 2px solid var(--neon); border-left: 2px solid var(--neon); border-top-left-radius: 6px; }
-  .hud-corner.tr { top: -1px; right: -1px; border-top: 2px solid var(--neon2); border-right: 2px solid var(--neon2); border-top-right-radius: 6px; }
-  .hud-corner.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--neon2); border-left: 2px solid var(--neon2); border-bottom-left-radius: 6px; }
-  .hud-corner.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--neon); border-right: 2px solid var(--neon); border-bottom-right-radius: 6px; }
-
-  .banner-link {
-    display: block;
-    width: 100%;
-    height: 148px;
-    border-radius: 6px;
-    overflow: hidden;
-    text-decoration: none;
-    position: relative;
-  }
-  .banner {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    transition: transform 0.25s ease;
-  }
-  .banner-link:hover .banner { transform: scale(1.04); }
-  .banner-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 30%, rgba(0,255,157,0.12) 50%, transparent 70%);
-    transform: translateX(-100%);
-    transition: transform 0.6s ease;
-  }
-  .banner-link:hover::after { transform: translateX(100%); }
-  @media (max-width: 480px) {
-    .banner-link, .banner { height: 126px; }
-  }
-
-  h1 {
-    font-size: clamp(24px, 6.8vw, 36px);
-    font-weight: 800;
-    line-height: 1.2;
-    margin: 0 0 6px;
-    letter-spacing: -0.01em;
-    text-align: center;
-    color: var(--ink);
-    text-shadow: 0 0 24px rgba(0, 255, 157, 0.25);
-    animation: floatTitle 4.8s ease-in-out infinite;
-  }
-
-  .subtitle {
-    text-align: center;
-    color: var(--neon);
-    font-family: "Consolas", "Courier New", monospace;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin: 0 0 22px;
-    opacity: 0.85;
-    animation: floatX 3.8s ease-in-out infinite;
-  }
-
-  .divider {
-    height: 2px;
-    margin: 0 0 24px;
-    background: linear-gradient(to right, transparent, var(--neon), var(--neon2), var(--neon), transparent);
-    box-shadow: 0 0 12px rgba(0, 255, 157, 0.4);
-    border-radius: 2px;
-    opacity: 0.7;
-    animation: floatY 3.2s ease-in-out infinite;
-  }
-
-  .photo-wrap {
-    margin: 0 0 22px;
-    animation: floatXY2 6s ease-in-out infinite;
-  }
-  .photo {
-    display: block;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--bg2);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.45);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .photo:hover {
-    border-color: var(--border-strong);
-    box-shadow: 0 8px 36px rgba(0,0,0,0.5), 0 0 20px rgba(0, 255, 157, 0.15);
-  }
-  .photo img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .block {
-    position: relative;
-    background: var(--panel);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-radius: 10px;
-    padding: 22px 24px;
-    margin-bottom: 14px;
-    border: 1px solid var(--border);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .block:hover {
-    border-color: var(--border-strong);
-    box-shadow: 0 0 22px rgba(0, 255, 157, 0.18);
-  }
-  .block:nth-of-type(1) { animation: floatXY3 5s ease-in-out infinite; }
-  .block:nth-of-type(2) { animation: floatXY 5.8s ease-in-out infinite 0.4s; }
-
-  .block p {
-    margin: 0 0 16px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
+  .block { background: var(--panel); border-radius: 10px; padding: 18px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .block p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
   .block .btn { width: 100%; }
+  .block-label { font-family: Consolas, monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--neon2); margin-bottom: 8px; opacity: .85; }
 
-  .block-label {
-    font-family: "Consolas", "Courier New", monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--neon2);
-    margin-bottom: 8px;
-    opacity: 0.8;
-  }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .chat-header .block-label { margin: 0; }
+  .chat-live { display: inline-flex; align-items: center; gap: 6px; font-family: Consolas, monospace; font-size: 10px; color: var(--neon); }
+  .chat-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 8px var(--neon); animation: pulse 1.3s ease-in-out infinite; }
 
-  /* LIVE CHAT */
-  .chat-block {
-    margin-top: 8px;
-    margin-bottom: 20px;
-    animation: floatXY3 6.2s ease-in-out infinite 0.2s;
-  }
-
-  .chat-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-  .chat-header .block-label { margin-bottom: 0; }
-
-  .chat-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "Consolas", monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: var(--neon);
-  }
-  .chat-live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--neon);
-    box-shadow: 0 0 8px var(--neon);
-    animation: pulseDot 1.3s ease-in-out infinite;
-  }
-
-  .chat-messages {
-    height: 220px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 4px 2px 8px;
-    margin-bottom: 12px;
-    scroll-behavior: smooth;
-  }
-
-  .chat-msg {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    max-width: 92%;
-    animation: msgIn 0.22s ease-out;
-  }
-  @keyframes msgIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .chat-messages { height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .chat-msg { display: flex; flex-direction: column; gap: 2px; max-width: 90%; }
   .chat-msg.mine { align-self: flex-end; align-items: flex-end; }
-  .chat-msg.other { align-self: flex-start; align-items: flex-start; }
-  .chat-msg.system { align-self: center; align-items: center; max-width: 100%; }
-
-  .chat-meta {
-    font-size: 10px;
-    font-family: "Consolas", monospace;
-    color: var(--muted);
-    display: flex;
-    gap: 6px;
-  }
+  .chat-msg.other { align-self: flex-start; }
+  .chat-msg.system { align-self: center; max-width: 100%; }
+  .chat-meta { font-size: 10px; font-family: Consolas, monospace; color: var(--muted); display: flex; gap: 6px; }
   .chat-user { font-weight: 700; color: var(--neon2); }
   .chat-msg.mine .chat-user { color: var(--neon); }
-  .chat-msg.system .chat-user { color: var(--pink); }
-
   .chat-bubble {
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.4;
-    word-break: break-word;
-    border: 1px solid var(--border);
-    background: rgba(0, 0, 0, 0.35);
+    padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4;
+    word-break: break-word; border: 1px solid var(--border); background: rgba(0,0,0,.35);
   }
-  .chat-msg.mine .chat-bubble {
-    background: rgba(0, 255, 157, 0.1);
-    border-color: rgba(0, 255, 157, 0.35);
-  }
-  .chat-msg.system .chat-bubble {
-    background: rgba(255, 77, 158, 0.08);
-    border-color: rgba(255, 77, 158, 0.25);
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-  }
+  .chat-msg.mine .chat-bubble { background: rgba(0,255,157,.1); border-color: rgba(0,255,157,.35); }
+  .chat-msg.system .chat-bubble { background: rgba(255,77,158,.08); border-color: rgba(255,77,158,.25); text-align: center; color: var(--muted); }
 
-  .chat-input-row {
-    display: flex;
-    gap: 6px;
-  }
+  .chat-input-row { display: flex; gap: 6px; }
   .chat-name {
-    width: 90px;
-    flex-shrink: 0;
-    padding: 10px 8px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: rgba(0, 255, 157, 0.06);
-    color: var(--ink);
-    font: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    outline: none;
+    width: 88px; flex-shrink: 0; padding: 10px 8px; border-radius: 6px;
+    border: 1px solid var(--border); background: rgba(0,255,157,.06); color: var(--ink);
+    font: inherit; font-size: 12px; font-weight: 600; outline: none;
   }
-  .chat-name:focus { border-color: var(--neon); }
-
   .chat-text {
-    flex: 1;
-    padding: 10px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: rgba(0, 0, 0, 0.35);
-    color: var(--ink);
-    font: inherit;
-    font-size: 13px;
-    outline: none;
+    flex: 1; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border);
+    background: rgba(0,0,0,.35); color: var(--ink); font: inherit; font-size: 13px; outline: none;
   }
-  .chat-text:focus {
-    border-color: var(--neon);
-    box-shadow: 0 0 10px rgba(0, 255, 157, 0.12);
-  }
-  .chat-text::placeholder { color: var(--muted); }
-
   .chat-send {
-    padding: 10px 14px;
-    border-radius: 6px;
-    border: 0;
-    background: linear-gradient(135deg, #00ff9d, #00c8a0);
-    color: #02150f;
-    font: inherit;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 0 14px rgba(0, 255, 157, 0.3);
+    padding: 10px 14px; border-radius: 6px; border: 0;
+    background: linear-gradient(135deg,#00ff9d,#00c8a0); color: #02150f;
+    font: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
   }
-  .chat-send:hover { filter: brightness(1.08); }
-  .chat-send:active { transform: scale(0.97); }
-
-  @media (max-width: 480px) {
-    .chat-name { width: 72px; font-size: 11px; }
-    .chat-text { font-size: 12px; }
-    .chat-send { padding: 10px 12px; font-size: 12px; }
-    .chat-messages { height: 180px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .grid-floor-inner, .top, .hud-frame, h1, .subtitle, .divider,
-    .photo-wrap, .block, .chat-block, .badge-dot, .chat-live-dot {
-      animation: none !important;
-    }
-  }
+  .chat-status { font-size: 11px; color: var(--muted); margin-top: 8px; font-family: Consolas, monospace; }
 </style>
 </head>
 <body>
-
-<canvas id="matrix" aria-hidden="true"></canvas>
-<div class="scanlines" aria-hidden="true"></div>
-<div class="grid-floor" aria-hidden="true">
-  <div class="grid-floor-inner"></div>
-</div>
+<canvas id="matrix"></canvas>
 
 <main>
   <div class="top">
-    <div class="badge">
-      <span class="badge-dot"></span>
-      <span data-i="badge">BETA // LIVE ACCESS</span>
-    </div>
+    <div class="badge"><span class="badge-dot"></span><span>BETA // LIVE ACCESS</span></div>
     <div class="top-actions">
-      <a class="btn pink sm" data-i="gameNav" href="https://www.roblox.com/games/100883636086791/Blade-Clash-DeLuX" target="_blank" rel="noopener">🎮 Juego</a>
-      <button class="btn ghost sm" id="lang" type="button">English</button>
+      <a class="btn pink sm" href="https://www.roblox.com/games/100883636086791/Blade-Clash-DeLuX" target="_blank" rel="noopener">🎮 Juego</a>
     </div>
   </div>
 
   <div class="hud-frame">
-    <span class="hud-corner tl"></span>
-    <span class="hud-corner tr"></span>
-    <span class="hud-corner bl"></span>
-    <span class="hud-corner br"></span>
-    <a class="banner-link" id="bannerLink" href="https://postimg.cc/BLcz96Rq" target="_blank" rel="noopener">
-      <img class="banner" id="banner" src="https://i.postimg.cc/BLcz96Rq/6D659132-B5DD-4EFA-AF4A-1E70FFED853C.jpg" alt="Banner del juego">
+    <a class="banner-link" href="https://postimg.cc/BLcz96Rq" target="_blank" rel="noopener">
+      <img class="banner" src="https://i.postimg.cc/BLcz96Rq/6D659132-B5DD-4EFA-AF4A-1E70FFED853C.jpg" alt="Banner">
     </a>
   </div>
 
-  <h1 data-i="title">Candidatos para jugar el juego en beta</h1>
-  <p class="subtitle" data-i="subtitle">> early_access · community_locked</p>
+  <h1>Candidatos para jugar el juego en beta</h1>
+  <p class="subtitle">> early_access · community_locked</p>
   <div class="divider"></div>
 
   <div class="photo-wrap">
-    <a class="photo" id="photoCard" href="https://postimg.cc/CzC7J19B" target="_blank" rel="noopener">
-      <img src="https://i.postimg.cc/CzC7J19B/IMG-2350.png" alt="Imagen del juego">
+    <a class="photo" href="https://postimg.cc/CzC7J19B" target="_blank" rel="noopener">
+      <img src="https://i.postimg.cc/CzC7J19B/IMG-2350.png" alt="Juego">
     </a>
   </div>
 
   <section class="block">
-    <div class="block-label" data-i="label1">// status: waiting_for_1000</div>
-    <p data-i="roblox">Al llegar a 1000 el juego de Roblox será publicado para todas las edades.</p>
-    <a class="btn primary" data-i="robloxBtn" href="https://www.roblox.com/share?code=f3e4f1ada2998b4cbce4f4d0f10e53a7&type=ExperienceDetails&stamp=1797643833285" target="_blank" rel="noopener">Ver el juego en Roblox</a>
+    <div class="block-label">// status: waiting_for_1000</div>
+    <p>Al llegar a 1000 el juego de Roblox será publicado para todas las edades.</p>
+    <a class="btn primary" href="https://www.roblox.com/share?code=f3e4f1ada2998b4cbce4f4d0f10e53a7&type=ExperienceDetails&stamp=1797643833285" target="_blank" rel="noopener">Ver el juego en Roblox</a>
   </section>
 
   <section class="block">
-    <div class="block-label" data-i="label2">// access: candidates_only</div>
-    <p data-i="group">Entrar al grupo de candidatos y jugar el juego antes de tiempo.</p>
-    <a class="btn primary" data-i="join" href="https://discord.gg/XrHQ2Ve2M5" target="_blank" rel="noopener">Entrar al grupo</a>
+    <div class="block-label">// access: candidates_only</div>
+    <p>Entrar al grupo de candidatos y jugar el juego antes de tiempo.</p>
+    <a class="btn primary" href="https://discord.gg/XrHQ2Ve2M5" target="_blank" rel="noopener">Entrar al grupo</a>
   </section>
 
-  <!-- LIVE CHAT -->
-  <section class="block chat-block">
+  <!-- CHAT GLOBAL FIREBASE -->
+  <section class="block">
     <div class="chat-header">
-      <div class="block-label" data-i="chatLabel">// live_chat</div>
-      <div class="chat-live">
-        <span class="chat-live-dot"></span>
-        <span>LIVE</span>
-      </div>
+      <div class="block-label">// live_chat</div>
+      <div class="chat-live"><span class="chat-live-dot"></span><span>LIVE</span></div>
     </div>
-
     <div class="chat-messages" id="chatMessages"></div>
-
     <div class="chat-input-row">
-      <input class="chat-name" id="chatName" type="text" maxlength="20" placeholder="Nombre" autocomplete="off">
-      <input class="chat-text" id="chatText" type="text" maxlength="280" placeholder="Escribe un mensaje..." autocomplete="off">
+      <input class="chat-name" id="chatName" type="text" maxlength="20" placeholder="Nombre">
+      <input class="chat-text" id="chatText" type="text" maxlength="280" placeholder="Escribe un mensaje...">
       <button class="chat-send" id="chatSend" type="button">Enviar</button>
     </div>
+    <div class="chat-status" id="chatStatus">Conectando...</div>
   </section>
 </main>
 
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getDatabase, ref, push, onChildAdded, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
-  let lang = "es";
-  const T = {
-    es: {
-      badge: "BETA // LIVE ACCESS",
-      gameNav: "🎮 Juego",
-      title: "Candidatos para jugar el juego en beta",
-      subtitle: "> early_access · community_locked",
-      label1: "// status: waiting_for_1000",
-      label2: "// access: candidates_only",
-      chatLabel: "// live_chat",
-      roblox: "Al llegar a 1000 el juego de Roblox será publicado para todas las edades.",
-      robloxBtn: "Ver el juego en Roblox",
-      group: "Entrar al grupo de candidatos y jugar el juego antes de tiempo.",
-      join: "Entrar al grupo",
-      btn: "English"
-    },
-    en: {
-      badge: "BETA // LIVE ACCESS",
-      gameNav: "🎮 Game",
-      title: "Candidates to play the beta game",
-      subtitle: "> early_access · community_locked",
-      label1: "// status: waiting_for_1000",
-      label2: "// access: candidates_only",
-      chatLabel: "// live_chat",
-      roblox: "When it reaches 1000, the Roblox game will be released for all ages.",
-      robloxBtn: "See the game on Roblox",
-      group: "Join the candidates group and play the game early.",
-      join: "Join the group",
-      btn: "Español"
-    }
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyCGL2BypPwbtbR3VSDcwaZCrefc--GJ6YM",
+  authDomain: "livechat-bec17.firebaseapp.com",
+  databaseURL: "https://livechat-bec17-default-rtdb.firebaseio.com",
+  projectId: "livechat-bec17",
+  storageBucket: "livechat-bec17.firebasestorage.app",
+  messagingSenderId: "945539232441",
+  appId: "1:945539232441:web:ca8a22220bb0d28b85e168",
+  measurementId: "G-P712WE8CQ6"
+};
 
-  function applyLang() {
-    const t = T[lang];
-    document.documentElement.lang = lang;
-    document.title = t.title;
-    document.querySelectorAll("[data-i]").forEach(el => {
-      const k = el.dataset.i;
-      if (t[k]) el.textContent = t[k];
-    });
-    $("lang").textContent = t.btn;
-    try { localStorage.setItem("candidatos-lang", lang); } catch (e) {}
-  }
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const messagesRef = ref(db, "messages");
 
+const $ = id => document.getElementById(id);
+const COLORS = ["#00ff9d","#00e5ff","#7bffb0","#ff4d9e","#ffd23f","#a78bfa"];
+const seen = new Set();
+
+function colorFor(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h + name.charCodeAt(i) * 17) % COLORS.length;
+  return COLORS[h];
+}
+function fmtTime(ts) {
   try {
-    const saved = localStorage.getItem("candidatos-lang");
-    if (saved === "en" || saved === "es") lang = saved;
-  } catch (e) {}
+    const d = ts ? new Date(ts) : new Date();
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch { return ""; }
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
 
-  $("lang").addEventListener("click", () => {
-    lang = lang === "es" ? "en" : "es";
-    applyLang();
+function addMessage(m, key) {
+  if (seen.has(key)) return;
+  seen.add(key);
+
+  const box = $("chatMessages");
+  const myName = ($("chatName").value || "").trim() || "Anon";
+  const isSystem = m.username === "System";
+  const isMine = !isSystem && m.username === myName;
+
+  const el = document.createElement("div");
+  el.className = "chat-msg " + (isSystem ? "system" : isMine ? "mine" : "other");
+
+  const meta = document.createElement("div");
+  meta.className = "chat-meta";
+  meta.innerHTML = `<span class="chat-user" style="color:${m.color || colorFor(m.username)}">${escapeHtml(m.username)}</span><span>${fmtTime(m.timestamp)}</span>`;
+
+  const bubble = document.createElement("div");
+  bubble.className = "chat-bubble";
+  bubble.textContent = m.text;
+
+  el.appendChild(meta);
+  el.appendChild(bubble);
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+}
+
+$("chatStatus").textContent = "Conectado · chat global";
+
+onChildAdded(messagesRef, (snap) => {
+  const m = snap.val();
+  if (!m || !m.text) return;
+  addMessage(m, snap.key);
+});
+
+function send() {
+  const text = ($("chatText").value || "").trim();
+  if (!text) return;
+  const username = ($("chatName").value || "").trim() || "Anon";
+
+  push(messagesRef, {
+    username: username.slice(0, 20),
+    text: text.slice(0, 280),
+    timestamp: Date.now(),
+    color: colorFor(username)
   });
 
-  (function startMatrix() {
-    if (reducedMotion) return;
-    const c = $("matrix");
-    const ctx = c.getContext("2d");
-    let w, h, cols, drops, fontSize = 16;
+  try { localStorage.setItem("chat_user", username); } catch {}
+  $("chatText").value = "";
+}
 
-    function resize() {
-      w = c.width = window.innerWidth;
-      h = c.height = window.innerHeight;
-      cols = Math.floor(w / fontSize);
-      drops = Array.from({ length: cols }, () => Math.random() * -40);
+try {
+  const u = localStorage.getItem("chat_user");
+  if (u) $("chatName").value = u;
+} catch {}
+
+$("chatSend").addEventListener("click", send);
+$("chatText").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+
+/* matrix rain */
+(function(){
+  const c = $("matrix"), ctx = c.getContext("2d");
+  let w, h, cols, drops, fs = 15;
+  function resize(){ w=c.width=innerWidth; h=c.height=innerHeight; cols=Math.floor(w/fs); drops=Array.from({length:cols},()=>Math.random()*-20); }
+  resize(); addEventListener("resize", resize);
+  const chars = "01アイウエオ<>[]{}|/\\#$";
+  (function draw(){
+    ctx.fillStyle="rgba(5,8,15,0.12)"; ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="#00ff9d"; ctx.font=fs+"px monospace";
+    for(let i=0;i<drops.length;i++){
+      ctx.fillText(chars[Math.floor(Math.random()*chars.length)], i*fs, drops[i]*fs);
+      if(drops[i]*fs>h && Math.random()>0.975) drops[i]=0;
+      drops[i]++;
     }
-    resize();
-    window.addEventListener("resize", resize);
-
-    const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン<>[]{}|/\\#$%&@";
-
-    function draw() {
-      ctx.fillStyle = "rgba(5, 8, 15, 0.12)";
-      ctx.fillRect(0, 0, w, h);
-      ctx.font = fontSize + "px monospace";
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        const y = drops[i] * fontSize;
-        ctx.fillStyle = "#00ff9d";
-        ctx.shadowColor = "#00ff9d";
-        ctx.shadowBlur = 8;
-        ctx.fillText(text, i * fontSize, y);
-        ctx.shadowBlur = 0;
-        if (Math.random() > 0.96) {
-          ctx.fillStyle = "#b8ffe0";
-          ctx.fillText(text, i * fontSize, y);
-        }
-        if (y > h && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
+    requestAnimationFrame(draw);
   })();
-
-  function attachTilt(el, maxDeg) {
-    if (!el || reducedMotion) return;
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = `rotateY(${(x * maxDeg).toFixed(2)}deg) rotateX(${(-y * maxDeg).toFixed(2)}deg)`;
-    });
-    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-  }
-  attachTilt($("banner"), 6);
-  attachTilt($("photoCard"), 4);
-
-  /* LIVE CHAT */
-  const STORAGE_KEY = "blade_clash_live_chat_v1";
-  const MAX_MESSAGES = 100;
-  const COLORS = ["#00ff9d", "#00e5ff", "#7bffb0", "#ff4d9e", "#ffd23f", "#a78bfa"];
-
-  function loadMessages() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (e) {}
-    return [
-      {
-        id: "msg_001",
-        username: "System",
-        text: "Bienvenido al Live Chat de candidatos beta.",
-        timestamp: new Date().toISOString(),
-        color: "#00ff9d"
-      },
-      {
-        id: "msg_002",
-        username: "Admin",
-        text: "Cuando lleguemos a 1000 el juego se publica para todas las edades.",
-        timestamp: new Date().toISOString(),
-        color: "#00e5ff"
-      }
-    ];
-  }
-
-  function saveMessages(list) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(-MAX_MESSAGES)));
-    } catch (e) {}
-  }
-
-  function getUsername() {
-    const name = ($("chatName").value || "").trim() || "Anon";
-    try { localStorage.setItem("blade_clash_chat_user", name); } catch (e) {}
-    return name.slice(0, 20);
-  }
-
-  function colorForUser(name) {
-    let h = 0;
-    for (let i = 0; i < name.length; i++) h = (h + name.charCodeAt(i) * 17) % COLORS.length;
-    return COLORS[h];
-  }
-
-  function formatTime(iso) {
-    try {
-      return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    } catch (e) { return ""; }
-  }
-
-  function escapeHtml(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function renderChat() {
-    const list = loadMessages();
-    const myName = getUsername();
-    const box = $("chatMessages");
-    box.innerHTML = "";
-
-    list.forEach(m => {
-      const el = document.createElement("div");
-      const isSystem = m.username === "System";
-      const isMine = !isSystem && m.username === myName;
-      el.className = "chat-msg " + (isSystem ? "system" : isMine ? "mine" : "other");
-
-      const meta = document.createElement("div");
-      meta.className = "chat-meta";
-      meta.innerHTML = `<span class="chat-user" style="color:${m.color || colorForUser(m.username)}">${escapeHtml(m.username)}</span><span>${formatTime(m.timestamp)}</span>`;
-
-      const bubble = document.createElement("div");
-      bubble.className = "chat-bubble";
-      bubble.textContent = m.text;
-
-      el.appendChild(meta);
-      el.appendChild(bubble);
-      box.appendChild(el);
-    });
-
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function sendChat() {
-    const text = ($("chatText").value || "").trim();
-    if (!text) return;
-
-    const username = getUsername();
-    const list = loadMessages();
-    list.push({
-      id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-      username,
-      text: text.slice(0, 280),
-      timestamp: new Date().toISOString(),
-      color: colorForUser(username)
-    });
-    saveMessages(list);
-    $("chatText").value = "";
-    renderChat();
-  }
-
-  try {
-    const saved = localStorage.getItem("blade_clash_chat_user");
-    if (saved) $("chatName").value = saved;
-  } catch (e) {}
-
-  $("chatSend").addEventListener("click", sendChat);
-  $("chatText").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") sendChat();
-  });
-  $("chatName").addEventListener("change", renderChat);
-  window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY) renderChat();
-  });
-  setInterval(renderChat, 2000);
-
-  applyLang();
-  renderChat();
 })();
 </script>
 </body>
