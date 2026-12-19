@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "name": "Blade Clash DeLuX - Live Chat",
+    "version": "1.0",
+    "created": "2026-12-19",
+    "description": "Base de datos de mensajes del live chat."
+  },
+  "settings": {
+    "maxMessages": 100,
+    "maxMessageLength": 280,
+    "allowAnonymous": true,
+    "defaultUsername": "Anon"
+  },
+  "messages": [
+    {
+      "id": "msg_001",
+      "username": "System",
+      "text": "Bienvenido al Live Chat de candidatos beta.",
+      "timestamp": "2026-12-19T08:00:00.000Z",
+      "color": "#00ff9d"
+    },
+    {
+      "id": "msg_002",
+      "username": "Admin",
+      "text": "Cuando lleguemos a 1000 el juego se publica para todas las edades.",
+      "timestamp": "2026-12-19T08:01:00.000Z",
+      "color": "#00e5ff"
+    }
+  ]
+}
