@@ -5,7 +5,6 @@
 <title>Candidatos para jugar el juego en beta</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Preview al pegar el link (Discord, WhatsApp, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Candidatos para jugar el juego en beta">
 <meta property="og:description" content="Al llegar a 1000 el juego de Roblox será publicado para todas las edades. ¡Entra al grupo y juega antes de tiempo!">
@@ -63,7 +62,7 @@ animation:stripes 1s linear infinite}
   from{background-position:0 0}
   to{background-position:40px 0}
 }
-.replay{margin-bottom:8px;padding:8px 14px;font-size:14px}
+.replay{margin-bottom:12px;padding:8px 14px;font-size:14px}
 
 .block{background:var(--panel);border-radius:20px;padding:22px;margin-bottom:16px}
 .block p{margin:0 0 16px;font-size:18px;line-height:1.4}
@@ -132,10 +131,9 @@ input{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--p
 
 <script>
 const MAX = 1000;
-const SECRET = "12072013"; // código de dueño (sin espacios)
-const ANIM_DURATION = 4000; // 4 segundos exactos
-let n = 0, lang = "es", errKey = "";
-let rafId = null;
+const SECRET = "12072013";
+const ANIM_DURATION = 4000;
+let n = 0, lang = "es", errKey = "", rafId = null;
 const $ = id => document.getElementById(id);
 
 const T = {
@@ -194,15 +192,11 @@ function animateCounter(targetVal, duration = ANIM_DURATION) {
   numBox.classList.remove("pop");
 
   function frame(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    // Ease-out cúbico: empieza rápido y desacelera suavemente
+    const progress = Math.min((now - startTime) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const current = Math.round(eased * endVal);
-
     $("n").textContent = current;
     $("bar").style.width = (eased * (endVal / MAX) * 100) + "%";
-
     if (progress < 1) {
       rafId = requestAnimationFrame(frame);
     } else {
@@ -215,16 +209,10 @@ function animateCounter(targetVal, duration = ANIM_DURATION) {
   rafId = requestAnimationFrame(frame);
 }
 
-try {
-  const s = parseInt(localStorage.getItem("candida-n"), 10); if (s >= 0 && s <= MAX) n = s;
-  const l = localStorage.getItem("candidatos-lang"); if (l === "en" || l === "es") lang = l;
-} catch (e) {}
-
 function render(withAnim = false) {
   try { localStorage.setItem("candida-n", n); } catch (e) {}
-  if (withAnim) {
-    animateCounter(n, ANIM_DURATION);
-  } else {
+  if (withAnim) animateCounter(n, ANIM_DURATION);
+  else {
     if (rafId) cancelAnimationFrame(rafId);
     $("n").textContent = n;
     $("bar").style.width = (n / MAX * 100) + "%";
@@ -249,6 +237,26 @@ function unlock() {
   applyLang();
 }
 
+async function loadRepoCount() {
+  try {
+    const res = await fetch("./count.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const val = parseInt(data.players, 10);
+    if (!isNaN(val) && val >= 0 && val <= MAX) {
+      n = val;
+      render(true);
+    }
+  } catch (e) {}
+}
+
+try {
+  const s = parseInt(localStorage.getItem("candida-n"), 10);
+  if (!isNaN(s) && s >= 0 && s <= MAX) n = s;
+  const l = localStorage.getItem("candidatos-lang");
+  if (l === "en" || l === "es") lang = l;
+} catch (e) {}
+
 $("lang").onclick = () => {
   lang = lang === "es" ? "en" : "es";
   applyLang();
@@ -264,6 +272,7 @@ $("set").onclick = () => { const v = parseInt($("setv").value, 10); if (!isNaN(v
 try { if (sessionStorage.getItem("candida-owner") === "1") $("tools").classList.add("on"); } catch (e) {}
 applyLang();
 render(true);
+loadRepoCount();
 </script>
 </body>
 </html>
