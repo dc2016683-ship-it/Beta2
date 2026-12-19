@@ -9,8 +9,9 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center;padding:28px 18px 48px}
 main{width:100%;max-width:520px}
-.top{display:flex;justify-content:flex-end}
+.top{display:flex;justify-content:flex-end;margin-bottom:12px}
 .lang{padding:8px 16px;font-size:15px}
+.banner{width:100%;display:block;border-radius:20px;margin:0 0 24px}
 h1{font-size:clamp(30px,8vw,46px);line-height:1.1;text-transform:uppercase;margin:8px 0 28px;letter-spacing:-.01em;text-align:center;color:var(--yellow);text-shadow:3px 3px 0 var(--pink)}
 .counter{text-align:center}
 .label{font-size:20px;color:var(--muted);margin:0 0 4px}
@@ -38,6 +39,9 @@ input{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--p
 <body>
 <main>
   <div class="top"><button class="btn dark lang" id="lang">English</button></div>
+
+  <img class="banner" src="banner.jpg" alt="BladeClash Deluxe">
+
   <h1 data-i="title">Candidatos para jugar el juego en beta</h1>
 
   <section class="counter">
