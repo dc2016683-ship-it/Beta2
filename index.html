@@ -5,41 +5,81 @@
 <title>Candidatos para jugar el juego en beta</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Preview al pegar el link (Discord, WhatsApp, etc.) -->
+<!-- Link preview (Discord, WhatsApp, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Candidatos para jugar el juego en beta">
 <meta property="og:description" content="Al llegar a 1000 el juego de Roblox será publicado para todas las edades. ¡Entra al grupo y juega antes de tiempo!">
-<meta property="og:image" content="https://TU-SITIO.com/banner.jpg">
-<meta property="og:url" content="https://TU-SITIO.com/">
+<meta property="og:image" content="https://i.postimg.cc/BLcz96Rq/6D659132-B5DD-4EFA-AF4A-1E70FFED853C.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://TU-SITIO.com/banner.jpg">
+<meta name="twitter:image" content="https://i.postimg.cc/BLcz96Rq/6D659132-B5DD-4EFA-AF4A-1E70FFED853C.jpg">
 
 <style>
 :root{--bg:#2a1240;--panel:#3a1a57;--ink:#fff4fb;--muted:#c9a9e0;--pink:#ff4f9a;--mint:#5ff0c4;--yellow:#ffd23f;--track:#1d0b2e}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center;padding:28px 18px 48px}
-main{width:100%;max-width:520px}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center;padding:60px 18px 90px;
+background:radial-gradient(ellipse at 20% 0%,#4a1d6e 0,transparent 55%),radial-gradient(ellipse at 90% 100%,#1f3a6e 0,transparent 55%),var(--bg);
+background-attachment:fixed}
+main{width:100%;max-width:520px;position:relative;z-index:1}
+
+/* snow canvas */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* string lights */
+.lights{position:fixed;top:0;left:0;right:0;height:42px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;z-index:3}
+.lights::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:#0e0618;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.lights i{position:relative;top:6px;width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:twinkle 1.8s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;background:#0e0618;border-radius:2px}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.88)}}
+
 .top{display:flex;justify-content:flex-end;margin-bottom:12px}
-.lang{padding:8px 16px;font-size:15px}
-.banner{width:100%;display:block;border-radius:20px;margin:0 0 24px}
-h1{font-size:clamp(30px,8vw,46px);line-height:1.1;text-transform:uppercase;margin:8px 0 28px;letter-spacing:-.01em;text-align:center;color:var(--yellow);text-shadow:3px 3px 0 var(--pink)}
-.photo{display:block;margin:0 0 28px}
-.photo img{width:100%;height:auto;display:block;border-radius:20px;border:0}
-.block{background:var(--panel);border-radius:20px;padding:22px;margin-bottom:16px}
-.block p{margin:0 0 16px;font-size:18px;line-height:1.4}
-.btn{display:inline-block;padding:14px 24px;border-radius:14px;font:inherit;font-weight:800;font-size:18px;text-decoration:none;border:0;cursor:pointer;background:var(--mint);color:#13202a}
+.btn{display:inline-block;padding:14px 24px;border-radius:14px;font:inherit;font-weight:800;font-size:18px;text-decoration:none;border:0;cursor:pointer;background:var(--mint);color:#13202a;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.btn:active{transform:scale(.97)}
 .btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.btn.pink{background:var(--pink);color:#fff}
+.btn.pink{background:var(--pink);color:#fff;animation:pulse 2.4s ease-in-out infinite}
 .btn.dark{background:var(--track);color:var(--ink)}
+.lang{padding:8px 16px;font-size:15px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,79,154,.55)}50%{box-shadow:0 0 0 12px rgba(255,79,154,0)}}
+
+/* banner */
+.float{animation:float 5s ease-in-out infinite;margin-bottom:22px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.banner{width:100%;display:block;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .12s ease-out}
+
+h1{font-size:clamp(30px,8vw,46px);line-height:1.1;text-transform:uppercase;margin:8px 0 18px;letter-spacing:-.01em;text-align:center;color:var(--yellow);text-shadow:3px 3px 0 var(--pink);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:3px 3px 0 var(--pink),0 0 0 rgba(255,210,63,0)}50%{text-shadow:3px 3px 0 var(--pink),0 0 22px rgba(255,210,63,.7)}}
+
+.candy{height:12px;border-radius:99px;margin:0 0 26px;background:repeating-linear-gradient(-45deg,var(--pink) 0 14px,#fff 14px 28px);background-size:40px 40px;animation:slide 1.2s linear infinite}
+@keyframes slide{to{background-position:40px 0}}
+
+.photo{display:block;margin:0 0 28px}
+.photo img{width:100%;height:auto;display:block;border-radius:20px;border:0;transition:transform .25s}
+.photo:hover img{transform:scale(1.02) rotate(-.6deg)}
+
+.block{background:rgba(58,26,87,.85);backdrop-filter:blur(4px);border-radius:20px;padding:22px;margin-bottom:16px;border:1px solid rgba(255,255,255,.08)}
+.block p{margin:0 0 16px;font-size:18px;line-height:1.4}
+
+/* music button */
+#music{position:fixed;right:14px;bottom:14px;z-index:5;padding:12px 18px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+
 <main>
   <div class="top"><button class="btn dark lang" id="lang">English</button></div>
 
-  <img class="banner" src="banner.jpg" alt="BladeClash Deluxe">
+  <div class="float">
+    <img class="banner" id="banner" src="https://i.postimg.cc/BLcz96Rq/6D659132-B5DD-4EFA-AF4A-1E70FFED853C.jpg" alt="BladeClash Deluxe">
+  </div>
 
   <h1 data-i="title">Candidatos para jugar el juego en beta</h1>
+  <div class="candy"></div>
 
   <a class="photo" href="https://postimg.cc/ygQbY56L" target="_blank" rel="noopener">
     <img src="https://i.postimg.cc/ygQbY56L/IMG-2345.png" alt="IMG-2345">
@@ -56,42 +96,138 @@ h1{font-size:clamp(30px,8vw,46px);line-height:1.1;text-transform:uppercase;margi
   </section>
 </main>
 
+<button class="btn dark" id="music"></button>
+
 <script>
-let lang = "es";
 const $ = id => document.getElementById(id);
 
+/* ---------- Language ---------- */
+let lang = "es";
 const T = {
   es: {
     title: "Candidatos para jugar el juego en beta",
     roblox: "Al llegar a 1000 el juego de Roblox será publicado para todas las edades.",
     robloxBtn: "Ver el juego en Roblox",
     group: "Entrar al grupo de candidatos y jugar el juego antes de tiempo.", join: "Entrar",
-    btn: "English"
+    btn: "English", musicOff: "🎵 Música", musicOn: "🔇 Detener música"
   },
   en: {
     title: "Candidates to play the beta game",
     roblox: "When it reaches 1000, the Roblox game will be released for all ages.",
     robloxBtn: "See the game on Roblox",
     group: "Join the candidates group and play the game early.", join: "Join",
-    btn: "Español"
+    btn: "Español", musicOff: "🎵 Music", musicOn: "🔇 Stop music"
   }
 };
-
 function applyLang() {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.title = t.title;
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t[el.dataset.i]);
   $("lang").textContent = t.btn;
+  $("music").textContent = playing ? t.musicOn : t.musicOff;
   try { localStorage.setItem("candidatos-lang", lang); } catch (e) {}
 }
-
 try {
   const l = localStorage.getItem("candidatos-lang");
   if (l === "en" || l === "es") lang = l;
 } catch (e) {}
-
 $("lang").onclick = () => { lang = lang === "es" ? "en" : "es"; applyLang(); };
+
+/* ---------- String lights ---------- */
+(function () {
+  const colors = ["#ff4f4f", "#ffd23f", "#5ff0c4", "#4fa3ff", "#ff4f9a"];
+  const box = $("lights");
+  const count = Math.max(8, Math.floor(innerWidth / 55));
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement("i");
+    b.style.setProperty("--c", colors[i % colors.length]);
+    b.style.setProperty("--d", (i * 0.35 % 1.8).toFixed(2) + "s");
+    box.appendChild(b);
+  }
+})();
+
+/* ---------- Banner tilt ---------- */
+const ban = $("banner");
+ban.addEventListener("pointermove", e => {
+  const r = ban.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  ban.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+});
+ban.addEventListener("pointerleave", () => { ban.style.transform = ""; });
+
+/* ---------- Snow ---------- */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("snow"), g = c.getContext("2d");
+  let w, h, flakes = [];
+  function size() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  const n = Math.min(140, Math.floor(innerWidth / 8));
+  for (let i = 0; i < n; i++) flakes.push({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: Math.random() * 2.8 + 0.8, s: Math.random() * 0.9 + 0.4,
+    p: Math.random() * Math.PI * 2
+  });
+  let wind = 0;
+  addEventListener("pointermove", e => { wind = (e.clientX / innerWidth - 0.5) * 1.2; });
+  (function tick() {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = "rgba(255,255,255,.85)";
+    for (const f of flakes) {
+      f.p += 0.015;
+      f.y += f.s;
+      f.x += Math.sin(f.p) * 0.5 + wind;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      if (f.x > w + 5) f.x = -5;
+      if (f.x < -5) f.x = w + 5;
+      g.beginPath(); g.arc(f.x, f.y, f.r, 0, Math.PI * 2); g.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ---------- Festive music (synthesized "Jingle Bells", no audio file needed) ---------- */
+let ctx = null, master = null, timer = null, playing = false;
+const N = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0 };
+const Q = 60 / 150; // seconds per beat
+const SONG = [
+  ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
+  ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],
+  ["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2]
+];
+function bell(freq, t, dur) {
+  [[1, 0.5], [2, 0.18], [3, 0.08]].forEach(([m, gain]) => {
+    const o = ctx.createOscillator(), a = ctx.createGain();
+    o.type = "sine"; o.frequency.value = freq * 2 * m;
+    a.gain.setValueAtTime(0, t);
+    a.gain.linearRampToValueAtTime(gain, t + 0.01);
+    a.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, 0.4) + 0.5);
+    o.connect(a); a.connect(master);
+    o.start(t); o.stop(t + dur + 1.2);
+  });
+}
+function schedule(start) {
+  let t = start;
+  SONG.forEach(([note, beats]) => { bell(N[note], t, beats * Q); t += beats * Q; });
+  const next = t + Q * 2;
+  timer = setTimeout(() => schedule(next), Math.max(0, (next - ctx.currentTime - 1) * 1000));
+}
+function startMusic() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination);
+  schedule(ctx.currentTime + 0.1);
+  playing = true; applyLang();
+}
+function stopMusic() {
+  clearTimeout(timer);
+  if (master) master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.2);
+  const c = ctx; setTimeout(() => c && c.close(), 300);
+  ctx = null; playing = false; applyLang();
+}
+$("music").onclick = () => playing ? stopMusic() : startMusic();
+
 applyLang();
 </script>
 </body>
